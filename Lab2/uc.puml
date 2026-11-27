@@ -1,0 +1,31 @@
+@startuml "uc diagram"
+
+skinparam actorStyle Hollow
+
+actor "Користувач" as user
+actor "Авторизований користувач" as auth
+actor "Анонімний користувач" as anon
+
+"Створювати статті" as (create_article)
+"Редагувати статті" as (redact)
+
+"Перегляд статтей" as (view)
+"Переглядати історію ревізій статті" as (view_history)
+
+"Створити акаунт" as (create_account)
+"Увійти у акаунт" as (authorise)
+
+auth -down-> user
+anon -down-> user
+
+user --> (redact)
+user --> (view)
+
+auth --> (create_article)
+
+anon --> (create_account)
+anon --> (authorise)
+
+(view) --> (view_history) : extends
+
+@enduml "uc diagram"
