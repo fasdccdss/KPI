@@ -26,6 +26,8 @@ rectangle " " as group <<invisible>> {
 
     "UC 4.00\nСтворити акаунт" as (create_account)
     "UC 5.00\nУвійти у акаунт" as (authorise)
+
+    "UC 6.00\nВийти з акаунту" as (exit)
 }
 
 (view) --> (view_revision) : extends
@@ -41,6 +43,7 @@ user --> (redact)
 user --> (view)
 
 auth --> (create_article)
+auth --> (exit)
 
 anon --> (create_account)
 anon --> (authorise)
