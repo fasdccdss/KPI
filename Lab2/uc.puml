@@ -14,21 +14,23 @@ actor "Авторизований користувач" as auth
 actor "Анонімний користувач" as anon
 
 rectangle " " as group <<invisible>> {
-    "Створювати статті" as (create_article)
+    "UC 1.00\nСтворювати статті" as (create_article)
 
-    "Редагувати статті" as (redact)
-    "Прикріпляти джерела" as (add_sources)
+    "UC 2.00\nРедагувати статті" as (redact)
+    "UC 2.10\nПрикріпляти джерела" as (add_sources)
 
-    "Переглядати статті" as (view)
-    "Переглядати історію ревізій статті" as (view_history)
-    "Змінити мову" as (change_language)
+    "UC 3.00\nПереглядати статті" as (view)
+    "UC 3.10\nПереглядати історію ревізій статті" as (view_revision)
+    "UC 3.11\nПереглядати ім'я користувача-власника ревізії" as (view_revision_user)
+    "UC 3.20\nЗмінити мову" as (change_language)
 
-    "Створити акаунт" as (create_account)
-    "Увійти у акаунт" as (authorise)
+    "UC 4.00\nСтворити акаунт" as (create_account)
+    "UC 5.00\nУвійти у акаунт" as (authorise)
 }
 
-(view) --> (view_history) : extends
+(view) --> (view_revision) : extends
 (view) --> (change_language) : extends
+(view_revision) --> view_revision_user : extends
 
 (redact) --> (add_sources) : extends
 
