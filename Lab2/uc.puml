@@ -2,21 +2,38 @@
 
 skinparam actorStyle Hollow
 
+hide stereotype
+skinparam rectangle<<invisible>> {
+    BackgroundColor transparent
+    BorderColor transparent
+    Shadowing false
+}
+
 actor "Користувач" as user
 actor "Авторизований користувач" as auth
 actor "Анонімний користувач" as anon
 
-"Створювати статті" as (create_article)
-"Редагувати статті" as (redact)
+rectangle " " as group <<invisible>> {
+    "Створювати статті" as (create_article)
 
-"Перегляд статтей" as (view)
-"Переглядати історію ревізій статті" as (view_history)
+    "Редагувати статті" as (redact)
+    "Прикріпляти джерела" as (add_sources)
 
-"Створити акаунт" as (create_account)
-"Увійти у акаунт" as (authorise)
+    "Переглядати статті" as (view)
+    "Переглядати історію ревізій статті" as (view_history)
+    "Змінити мову" as (change_language)
 
-auth -down-> user
-anon -down-> user
+    "Створити акаунт" as (create_account)
+    "Увійти у акаунт" as (authorise)
+}
+
+(view) --> (view_history) : extends
+(view) --> (change_language) : extends
+
+(redact) --> (add_sources) : extends
+
+auth -down-|> user
+anon -down-|> user
 
 user --> (redact)
 user --> (view)
@@ -25,7 +42,5 @@ auth --> (create_article)
 
 anon --> (create_account)
 anon --> (authorise)
-
-(view) --> (view_history) : extends
 
 @enduml "uc diagram"
