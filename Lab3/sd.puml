@@ -1,0 +1,30 @@
+@startuml "sd"
+
+skinparam actorStyle Hollow
+
+actor "Користувач" as user
+
+boundary "Інтерфейс" as interface
+control "Система перевірки авторизації" as auth_check
+control "Система статей" as article_sys
+database "Дата база" as db
+
+user -> interface : Натискає "створити статтю"
+
+interface -> auth_check : Запит перевірки авторизації
+interface <-- auth_check : Результат перевірки авторизації
+
+user <-- interface : Відображає форму створення статті
+user -> interface : Заповнює обов'язкові поля
+user -> interface : Натискає "Підтвердити"
+
+interface -> article_sys : Надсилає дані нової статті
+
+article_sys -> db : Зберігає нову статтю
+article_sys <-- db : Підтверджує збереження
+
+interface <-- article_sys : Повертає результат
+
+user <-- interface : Повідомляє про успішне створення
+
+@enduml
