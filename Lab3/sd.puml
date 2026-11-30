@@ -9,36 +9,46 @@ control "Система перевірки авторизації" as auth_check
 control "Система статей" as article_sys
 database "Дата база" as db
 
-user -> interface : Натискає "створити статтю"
+user -> interface : createArticle()
+activate interface
 
-interface -> auth_check : Запит перевірки авторизації
+interface -> auth_check : checkIfAuthorised()
+activate auth_check
 
 alt [Користувач авторизований]
 
-    interface <-- auth_check : Авторизація підтвержена
+    interface <-- auth_check : authorisationConfirmed()
 
-    user <-- interface : Відображає форму створення статті
-    user -> interface : Заповнює обов'язкові поля
+    user <-- interface : displayArticleCreationForm()
+    user -> interface : fillInMandatoryFields()
     opt [Користувач заповнює необов'язкові поля]
-        user -> interface : Заповнює необов'язкові поля
+        user -> interface : fillInOptionalFields()
     end
-    user -> interface : Натискає "Підтвердити створення"
+    user -> interface : confirmCreation()
 
-    interface -> article_sys : Надсилає дані нової статті
+    interface -> article_sys : sendArticleData()
+    activate article_sys
 
-    article_sys -> db : Зберігає нову статтю
-    article_sys <-- db : Підтверджує збереження
+    article_sys -> db : saveNewArticle()
+    activate db
 
-    interface <-- article_sys : Повертає результат
+    article_sys <-- db : confirm()
+    deactivate db
 
-    user <-- interface : Повідомляє про успішне створення
+    interface <-- article_sys : returnResult()
+    deactivate article_sys
+
+    user <-- interface : notifySuccesfulCreation()
 
 else [Користувач неавторизований]
 
-    interface <-- auth_check : Авторизація не підтвержена
-    user <-- interface : Повідомляє про обмеження доступу
-    user <-- interface : Пропонує увійти або створити акаунт
+    interface <-- auth_check : authorisationUnconfirmed()
+    user <-- interface : notifyNoAuth()
+    user <-- interface : proposeAuthorisationMethod()
 
 end
+
+deactivate auth_check
+deactivate interface
 
 @enduml
