@@ -7,13 +7,13 @@ state "Отримує сигнал створення статті" as create_ar
 state "Проходить перевірку авторизації" as auth
 create_article --> auth
 
-state fork <<fork>>
-auth --> fork
+state auth_choice <<choice>>
+auth --> auth_choice
 
 '''''''''''''''
 
 state "Авторизацію підтверджено" as auth_confirmed
-fork --> auth_confirmed
+auth_choice --> auth_confirmed
 
 state "Відображає форму створення статті" as article_form
 
@@ -36,7 +36,7 @@ article_db_transfer --> [*]
 '''''''''''''''
 
 state "Авторизацію не підтверджено" as auth_unconfirmed
-fork --> auth_unconfirmed
+auth_choice --> auth_unconfirmed
 
 state "Відображає опції авторизації" as auth_methods
 
