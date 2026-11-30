@@ -1,0 +1,54 @@
+@startuml "sd"
+
+skinparam actorStyle Hollow
+
+actor "Користувач" as user
+
+boundary "Інтерфейс" as interface
+control "Система перевірки авторизації" as auth_check
+control "Система статей" as article_sys
+database "Дата база" as db
+
+user -> interface : createArticle()
+activate interface
+
+interface -> auth_check : checkIfAuthorised()
+activate auth_check
+
+alt [Користувач авторизований]
+
+    interface <-- auth_check : authorisationConfirmed()
+
+    user <-- interface : displayArticleCreationForm()
+    user -> interface : fillInMandatoryFields()
+    opt [Користувач заповнює необов'язкові поля]
+        user -> interface : fillInOptionalFields()
+    end
+    user -> interface : confirmCreation()
+
+    interface -> article_sys : sendArticleData()
+    activate article_sys
+
+    article_sys -> db : saveNewArticle()
+    activate db
+
+    article_sys <-- db : confirm()
+    deactivate db
+
+    interface <-- article_sys : returnResult()
+    deactivate article_sys
+
+    user <-- interface : notifySuccesfulCreation()
+
+else [Користувач неавторизований]
+
+    interface <-- auth_check : authorisationUnconfirmed()
+    user <-- interface : notifyNoAuth()
+    user <-- interface : proposeAuthorisationMethod()
+
+end
+
+deactivate auth_check
+deactivate interface
+
+@enduml
