@@ -1,0 +1,50 @@
+@startuml "state_diagram"
+
+[*] --> create_article
+
+state "Отримує сигнал створення статті" as create_article
+
+state "Проходить перевірку авторизації" as auth
+create_article --> auth
+
+state fork <<fork>>
+auth --> fork
+
+'''''''''''''''
+
+state "Авторизацію підтверджено" as auth_confirmed
+fork --> auth_confirmed
+
+state "Відображає форму створення статті" as article_form
+
+article_form : Обов'язкові поля
+article_form : Не обов'язкові поля
+
+auth_confirmed --> article_form
+
+state "Підтверджує створення статті" as confirm_creation
+article_form --> confirm_creation
+
+state "Створює статтю" as article_create
+confirm_creation --> article_create
+
+state "Заносить створену статтю до дати бази" as article_db_transfer
+article_create --> article_db_transfer
+
+article_db_transfer --> [*]
+
+'''''''''''''''
+
+state "Авторизацію не підтверджено" as auth_unconfirmed
+fork --> auth_unconfirmed
+
+state "Відображає опції авторизації" as auth_methods
+
+auth_methods : Увійти у акаунт
+auth_methods : Створити новий акаунт
+
+auth_unconfirmed --> auth_methods
+
+auth_methods --> [*]
+
+@enduml
